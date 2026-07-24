@@ -4,19 +4,16 @@
 **Kotlin 문법 전반과 Kotlin스러운 코드 작성법**을 익히는 것, 그리고 가볍게
 **TDD / DDD(도메인 패키지 분리)**를 연습하는 것이다.
 
-## ⚠️ 현재 저장소 상태 (중요)
+## 현재 저장소 상태
 
-이 저장소는 Spring Initializr로 **Java + Groovy Gradle DSL**로 생성된 스켈레톤 상태다
-(`build.gradle`은 `id 'java'` + Lombok, 소스는 `src/main/java/com/practice/nextstep`).
-아래 스펙은 **Kotlin + Gradle Kotlin DSL** 기준이므로, 본격적인 기능 구현 전에
-다음 마이그레이션이 선행되어야 한다.
+Java → Kotlin 마이그레이션 완료 (2026-07-24). `./gradlew build` 통과 확인됨.
 
-- `build.gradle` → `build.gradle.kts` (Kotlin 플러그인, `kotlin("jvm")`, `kotlin("plugin.spring")`, `kotlin("plugin.jpa")`)
-- `settings.gradle` → `settings.gradle.kts`
-- `src/main/java`, `src/test/java` → `src/main/kotlin`, `src/test/kotlin`
-- Lombok 의존성 제거 (Kotlin의 `data class`가 대체)
-- 패키지명은 기존 `com.practice.nextstep` 유지 여부를 사용자와 확인 후 결정
-  (아래 예시들은 `com.youngsoo.jobtracker` 기준으로 작성되어 있으니 실제 작업 시 패키지명을 통일할 것)
+- `build.gradle.kts` — `kotlin("jvm")`, `kotlin("plugin.spring")`, `kotlin("plugin.jpa")` 2.1.20
+- `settings.gradle.kts`
+- 소스: `src/main/kotlin/com/practice/nextstep`, `src/test/kotlin/com/practice/nextstep`
+- Lombok 제거, MockK / springdoc-openapi 추가
+- Java 24가 아직 Gradle/Kotlin 툴체인에서 완전히 지원되지 않아 (Kotlin 2.1.20이 JDK 25 타겟 미지원)
+  JVM toolchain은 **21**로 설정. 로컬에 Corretto 21이 설치되어 있어 별도 다운로드 불필요.
 
 ## 기술 스택
 
@@ -53,7 +50,7 @@ Kotlin 문법 자체에 집중하기 위함. 나중에 여유가 생기면 확�
 ## 프로젝트 구조 (도메인별 패키지, 엄격한 DDD 레이어링은 지양)
 
 ```
-src/main/kotlin/com/youngsoo/jobtracker
+src/main/kotlin/com/practice/nextstep
 ├── application
 │   ├── controller
 │   ├── service
